@@ -226,7 +226,7 @@ export default function CreditReceiptModal({
                 ? 'CONSOLIDATED LEDGER RECORD' 
                 : 'CREDIT SALE RECORD'}
           </span>
-          <span>Powered by HeadlessPOS</span>
+          <span>Powered by MedDeliv</span>
         </div>
       </div>
     );

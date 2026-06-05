@@ -142,7 +142,7 @@ export default function TransactionSidePanel({
 
               <div className="mt-8 text-center text-[9px] font-semibold text-zinc-400 flex flex-col items-center gap-1 uppercase tracking-widest">
                 <span>Thank you for your business!</span>
-                <span>Powered by HeadlessPOS</span>
+                <span>Powered by MedDeliv</span>
               </div>
             </div>
           ) : (

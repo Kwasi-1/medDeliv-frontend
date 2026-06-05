@@ -201,7 +201,7 @@ export default function PaymentModal({ isOpen, onClose, defaultMethod = 'cash' }
               CREDIT SALE RECORD
             </span>
           )}
-          <span>Powered by HeadlessPOS</span>
+          <span>Powered by MedDeliv</span>
           {posSettings.receipt_footer && (
             <div className="mt-4 pt-3 border-t border-dashed border-zinc-200 w-full text-center text-[9px] leading-relaxed hidden print:block whitespace-pre-wrap text-zinc-500">
               {posSettings.receipt_footer}

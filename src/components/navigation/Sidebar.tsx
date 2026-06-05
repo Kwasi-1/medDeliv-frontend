@@ -127,12 +127,12 @@ export default function Sidebar() {
       <div className={clsx("flex items-center justify-between p-6", isCollapsed && "justify-center px-0 mx-auto")}>
         {!isCollapsed && (
           <h2 className="text-2xl font-bold tracking-tight text-primary truncate">
-            {tenant?.name || 'HeadlessPOS'}
+            {tenant?.name || 'MedDeliv'}
           </h2>
         )}
         {isCollapsed && (
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-xl leading-none shadow-sm cursor-pointer" onClick={() => setIsCollapsed(false)}>
-            {tenant?.name ? tenant.name.charAt(0).toUpperCase() : 'H'}
+            {tenant?.name ? tenant.name.charAt(0).toUpperCase() : 'M'}
           </div>
         )}
       </div>

@@ -275,7 +275,7 @@ export default function Login() {
         <div className="mx-auto h-16 w-16 rounded-2xl bg-primary flex items-center justify-center text-white mb-6 shadow-lg shadow-pos-accent/30">
           <Store className="h-8 w-8" />
         </div>
-        <h2 className="text-2xl font-bold text-foreground">HeadlessPOS</h2>
+        <h2 className="text-2xl font-bold text-foreground">MedDeliv</h2>
         <p className="text-muted-foreground mt-1">Sign in to your workspace</p>
       </div>
 

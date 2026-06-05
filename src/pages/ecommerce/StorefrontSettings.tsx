@@ -268,7 +268,7 @@ export default function StorefrontSettings() {
           ) : (
             <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-sm text-blue-800 dark:text-blue-200">
               <p className="font-semibold mb-1">Your storefront hasn't been generated yet.</p>
-              <p>Contact your HeadlessPOS administrator to set up your storefront domain and initial deployment.</p>
+              <p>Contact your MedDeliv administrator to set up your storefront domain and initial deployment.</p>
             </div>
           )}
         </div>

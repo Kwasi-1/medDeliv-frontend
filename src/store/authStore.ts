@@ -37,7 +37,7 @@ export const useAuthStore = create<AuthState>()(
       setTenant: (tenant) => set({ tenant }),
     }),
     {
-      name: 'headlesspos-auth', // localStorage key
+      name: 'meddeliv-auth', // localStorage key
     }
   )
 );

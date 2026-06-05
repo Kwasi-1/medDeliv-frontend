@@ -8,7 +8,7 @@ interface ThemeState {
 // Function to get initial theme from localStorage
 const getInitialTheme = (): boolean => {
   if (typeof window !== 'undefined') {
-    const savedTheme = localStorage.getItem('headlesspos-theme');
+    const savedTheme = localStorage.getItem('meddeliv-theme');
     if (savedTheme) {
       return savedTheme === 'dark';
     }
@@ -38,7 +38,7 @@ export const useThemeStore = create<ThemeState>((set) => ({
   toggleTheme: () =>
     set((state) => {
       const newIsDark = !state.isDark;
-      localStorage.setItem('headlesspos-theme', newIsDark ? 'dark' : 'light');
+      localStorage.setItem('meddeliv-theme', newIsDark ? 'dark' : 'light');
       applyThemeClass(newIsDark);
       return { isDark: newIsDark };
     }),

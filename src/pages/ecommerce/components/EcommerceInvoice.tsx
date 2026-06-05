@@ -18,9 +18,9 @@ export const EcommerceInvoice: React.FC<EcommerceInvoiceProps> = ({ order }) => 
           <p className="text-sm text-gray-500">Date: {new Date(order.created_at).toLocaleDateString()}</p>
         </div>
         <div className="text-right">
-          <h2 className="text-xl font-bold text-gray-900">HeadlessPOS Store</h2>
+          <h2 className="text-xl font-bold text-gray-900">MedDeliv Store</h2>
           <p className="text-sm text-gray-600">123 Commerce Ave, Accra, Ghana</p>
-          <p className="text-sm text-gray-600">contact@headlesspos.com</p>
+          <p className="text-sm text-gray-600">contact@meddeliv.com</p>
           <p className="text-sm text-gray-600">+233 24 123 4567</p>
         </div>
       </div>

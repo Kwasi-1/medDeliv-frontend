@@ -30,7 +30,7 @@ export function setupMockApi() {
 
   const mockTenant = {
     id: 't1',
-    name: 'HeadlessPOS Demo Store',
+    name: 'MedDeliv Demo Store',
     currency: 'GHS',
     plan: 'full_suite'
   };
@@ -75,7 +75,7 @@ export function setupMockApi() {
   
   let mockTenantSettings = {
     store: {
-      name: 'HeadlessPOS Demo Store',
+      name: 'MedDeliv Demo Store',
       description: 'Your one stop shop for everything.',
       email: 'hello@store.com',
       phoneNumber: '0241234567',
@@ -312,7 +312,7 @@ export function setupMockApi() {
     const id = urlParts[urlParts.length - 2];
     const tx = mockTransactions.find(t => t.id === id);
     if (tx) {
-      return [200, { success: true, data: { receipt: { ...tx, items: [{ name: 'Sample Product', qty: 1, price: tx.totalAmount }], tenant_name: 'HeadlessPOS Demo Store' } } }];
+      return [200, { success: true, data: { receipt: { ...tx, items: [{ name: 'Sample Product', qty: 1, price: tx.totalAmount }], tenant_name: 'MedDeliv Demo Store' } } }];
     }
     return [404, { success: false }];
   });
@@ -671,7 +671,7 @@ export function setupMockApi() {
 
   // Storefront Settings
   let mockStorefrontSettings = {
-    store_name: 'HeadlessPOS Demo Store',
+    store_name: 'MedDeliv Demo Store',
     tagline: 'The best products in Ghana',
     logo_url: '',
     banner_url: '',
@@ -693,7 +693,7 @@ export function setupMockApi() {
 
   mock.onGet(/\/tenant\/storefront\/deployment/).reply(200, {
     success: true,
-    data: { deployment: { url: 'https://demo-store.headlesspos.com', deployed_at: new Date().toISOString(), template: 'modern' } }
+    data: { deployment: { url: 'https://demo-store.meddeliv.com', deployed_at: new Date().toISOString(), template: 'modern' } }
   });
 
   // Discounts
