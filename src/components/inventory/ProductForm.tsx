@@ -223,7 +223,7 @@ export default function ProductForm({ initialData, onSuccess, onCancel }: Produc
 
         <div className="grid grid-cols-2 gap-4">
           <CustomSelectField
-            label="Drug Category"
+            label="Category"
             options={[
               { label: 'Analgesics', value: 'analgesics' },
               { label: 'Antibiotics', value: 'antibiotics' },

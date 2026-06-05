@@ -274,6 +274,63 @@ export function ProductDetailPanel({
               </div>
             </div>
 
+            {/* Pharmacy Details */}
+            {(product.generic_name || product.brand_name || product.dosage_form || product.strength || product.nafdac_number || product.manufacturer || product.requires_rx) && (
+              <div className="border border-border/60 rounded-xl p-4 bg-muted/10 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Pharmacy Info</p>
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  {product.generic_name && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Generic Name</span>
+                      <span className="font-semibold text-foreground">{product.generic_name}</span>
+                    </div>
+                  )}
+                  {product.brand_name && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Brand Name</span>
+                      <span className="font-semibold text-foreground">{product.brand_name}</span>
+                    </div>
+                  )}
+                  {product.dosage_form && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Dosage Form</span>
+                      <span className="font-semibold text-foreground capitalize">{product.dosage_form}</span>
+                    </div>
+                  )}
+                  {product.strength && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Strength</span>
+                      <span className="font-semibold text-foreground">{product.strength}</span>
+                    </div>
+                  )}
+                  {product.nafdac_number && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">FDA/NAFDAC Reg No.</span>
+                      <span className="font-semibold text-foreground font-mono">{product.nafdac_number}</span>
+                    </div>
+                  )}
+                  {product.manufacturer && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Manufacturer</span>
+                      <span className="font-semibold text-foreground">{product.manufacturer}</span>
+                    </div>
+                  )}
+                  {product.drug_category && (
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Drug Category</span>
+                      <span className="font-semibold text-foreground capitalize">{product.drug_category.replace('_', ' ')}</span>
+                    </div>
+                  )}
+                </div>
+                {product.requires_rx && (
+                  <div className="pt-1 flex items-center gap-1.5 text-xs text-red-500 font-bold">
+                    <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+                    Requires Prescription (Rx)
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Tags */}
             {product.tags && product.tags.length > 0 && (
               <div>

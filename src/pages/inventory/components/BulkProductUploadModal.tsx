@@ -130,7 +130,7 @@ export function BulkProductUploadModal({ isOpen, onClose, onSuccess }: BulkProdu
   };
 
   const downloadSample = () => {
-    const sampleCsv = `name,price,quantity,category,description,tags\nWireless Mouse,45.00,100,electronics,Ergonomic wireless mouse,tech|gadget\nGraphic T-Shirt,25.00,50,fashion,100% cotton t-shirt,clothing|shirt`;
+    const sampleCsv = `name,price,quantity,category,description,tags\nParacetamol 500mg,15.50,200,OTC,Pain relief and fever reducer tablets,otc|painkiller\nAmoxicillin 500mg,45.00,80,Prescription,Broad-spectrum antibiotic capsules,rx|antibiotic`;
     const blob = new Blob([sampleCsv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -204,7 +204,7 @@ export function BulkProductUploadModal({ isOpen, onClose, onSuccess }: BulkProdu
                 </div>
                 <h3 className="text-lg font-medium text-foreground">Click or drag CSV to upload</h3>
                 <p className="text-sm text-muted-foreground mt-2 text-center max-w-sm">
-                  Ensure your CSV has headers: name, price, quantity, category, description, tags
+                  Ensure your CSV has headers: name, price, quantity, category, description, tags (e.g. medications, OTC, supplements)
                 </p>
               </div>
 
