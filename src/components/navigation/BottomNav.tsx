@@ -18,6 +18,8 @@ import {
   Settings,
   Menu,
   ChevronRight,
+  ShoppingBag,
+  Globe,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { Drawer, DrawerContent, DrawerHeader, DrawerBody } from '@nextui-org/react';
@@ -67,6 +69,17 @@ export default function BottomNav() {
         { name: 'Reconcile Stock', to: '/inventory/stock-reconciliation', icon: Layers },
         { name: 'Suppliers', to: '/inventory/suppliers', icon: Truck },
         { name: 'Purchase Orders', to: '/inventory/purchase-orders', icon: FileBadge },
+      ].filter(item => !pinnedRoutes.has(item.to)),
+    },
+    {
+      title: 'Ecommerce',
+      show: modules.ecommerce,
+      items: [
+        { name: 'Online Orders', to: '/ecommerce/orders', icon: ShoppingBag },
+        { name: 'Prescriptions', to: '/ecommerce/prescriptions', icon: FileBadge },
+        { name: 'Customers', to: '/ecommerce/customers', icon: Users },
+        { name: 'Storefront', to: '/ecommerce/storefront', icon: Globe },
+        { name: 'Discounts', to: '/ecommerce/discounts', icon: Tag },
       ].filter(item => !pinnedRoutes.has(item.to)),
     },
     {

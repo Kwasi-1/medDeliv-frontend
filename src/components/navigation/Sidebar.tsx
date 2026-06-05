@@ -1,7 +1,8 @@
-import { useTransition } from 'react';
+import { useTransition, useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useLayoutStore } from '@/store/layoutStore';
 import { useAuthStore } from '@/store/authStore';
+import apiClient from '@/api/client';
 import { getModules } from '@/utils/permissions';
 import {
   LayoutDashboard,
@@ -42,6 +43,27 @@ export default function Sidebar() {
   const location = useLocation();
   const [isPending, startTransition] = useTransition();
 
+  const [pendingCount, setPendingCount] = useState<number | null>(null);
+
+  const fetchPendingCount = async () => {
+    if (!modules.ecommerce) return;
+    try {
+      const res = await apiClient.get('/tenant/prescriptions?status=pending&limit=1');
+      const total = res.data.success?.data?.pagination?.total || res.data.data?.pagination?.total || 0;
+      setPendingCount(total);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(() => {
+    fetchPendingCount();
+    window.addEventListener('prescription-status-changed', fetchPendingCount);
+    return () => {
+      window.removeEventListener('prescription-status-changed', fetchPendingCount);
+    };
+  }, [modules.ecommerce]);
+
   const navSections = [
     {
       title: 'Dashboard',
@@ -78,6 +100,7 @@ export default function Sidebar() {
       show: modules.ecommerce,
       items: [
         { name: 'Online Orders', to: '/ecommerce/orders', icon: ShoppingBag },
+        { name: 'Prescriptions', to: '/ecommerce/prescriptions', icon: FileBadge },
         { name: 'Customers', to: '/ecommerce/customers', icon: Users },
         { name: 'Storefront', to: '/ecommerce/storefront', icon: Globe },
         { name: 'Discounts', to: '/ecommerce/discounts', icon: Tag },
@@ -150,13 +173,14 @@ export default function Sidebar() {
                 <ul className="space-y-2 w-full">
                   {section.items.map((item) => {
                     const isActive = location.pathname === item.to;
+                    const showBadge = item.name === 'Prescriptions' && pendingCount !== null && pendingCount > 0;
                     return (
                       <li key={item.name} className={clsx(isCollapsed && "flex justify-center w-full")}>
                         <button
                           onClick={() => startTransition(() => navigate(item.to))}
                           title={item.name}
                           className={clsx(
-                            'flex items-center rounded-xl transition-colors group',
+                            'flex items-center rounded-xl transition-colors group relative',
                             isCollapsed ? 'justify-center p-3' : 'gap-3 px-3 py-2.5 w-full',
                             isActive
                               ? 'bg-primary text-[#1a1a1a] dark:text-[#1a1a1a]'
@@ -165,6 +189,18 @@ export default function Sidebar() {
                         >
                           <item.icon className="h-[22px] w-[22px] shrink-0" />
                           {!isCollapsed && <span className="font-medium text-sm truncate">{item.name}</span>}
+                          
+                          {showBadge && (
+                            isCollapsed ? (
+                              <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white shadow-sm animate-in zoom-in">
+                                {pendingCount}
+                              </span>
+                            ) : (
+                              <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm animate-in zoom-in">
+                                {pendingCount}
+                              </span>
+                            )
+                          )}
                         </button>
                       </li>
                     );

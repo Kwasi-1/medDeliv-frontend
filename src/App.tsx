@@ -36,6 +36,7 @@ const Expenses = lazy(() => import('@/pages/expenses/Expenses'));
 
 // Ecommerce
 const OnlineOrders = lazy(() => import('@/pages/ecommerce/OnlineOrders'));
+const Prescriptions = lazy(() => import('@/pages/ecommerce/Prescriptions'));
 const Customers = lazy(() => import('@/pages/ecommerce/Customers'));
 const StorefrontSettings = lazy(() => import('@/pages/ecommerce/StorefrontSettings'));
 const Discounts = lazy(() => import('@/pages/ecommerce/Discounts'));
@@ -134,6 +135,7 @@ function AppRoutes() {
 
         {/* Ecommerce */}
         <Route path="/ecommerce/orders" element={<ModuleRoute requiredModule="ecommerce"><OnlineOrders /></ModuleRoute>} />
+        <Route path="/ecommerce/prescriptions" element={<ModuleRoute requiredModule="ecommerce"><Prescriptions /></ModuleRoute>} />
         <Route path="/ecommerce/customers" element={<ModuleRoute requiredModule="ecommerce"><Customers /></ModuleRoute>} />
         <Route path="/ecommerce/storefront" element={<ModuleRoute requiredModule="ecommerce"><StorefrontSettings /></ModuleRoute>} />
         <Route path="/ecommerce/discounts" element={<ModuleRoute requiredModule="ecommerce"><Discounts /></ModuleRoute>} />
