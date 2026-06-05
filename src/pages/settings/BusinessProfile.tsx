@@ -225,6 +225,7 @@ export default function BusinessProfile() {
     pharmacy_license_number: '',
     accepts_rx_orders: false,
     delivery_enabled: true,
+    delivery_radius_km: '' as string | number,
     short_description: '',
     city: 'Accra',
     address: '',
@@ -261,6 +262,7 @@ export default function BusinessProfile() {
           pharmacy_license_number: pharm.pharmacy_license_number || '',
           accepts_rx_orders: !!pharm.accepts_rx_orders,
           delivery_enabled: pharm.delivery_enabled !== false,
+          delivery_radius_km: pharm.delivery_radius_km !== undefined && pharm.delivery_radius_km !== null ? pharm.delivery_radius_km : '',
           short_description: pharm.short_description || '',
           city: pharm.city || 'Accra',
           address: pharm.address || '',
@@ -334,8 +336,10 @@ export default function BusinessProfile() {
     e.preventDefault();
     setIsSavingPharmacy(true);
     try {
+      const radius = pharmacyData.delivery_radius_km === '' ? null : Number(pharmacyData.delivery_radius_km);
       await apiClient.patch('/tenant/settings/pharmacy', {
         ...pharmacyData,
+        delivery_radius_km: radius,
         university_ids: universityIds,
         operating_hours: operatingHours,
       });
@@ -609,6 +613,29 @@ export default function BusinessProfile() {
                     }
                   />
                 </div>
+
+                {/* Delivery Radius */}
+                {pharmacyData.delivery_enabled && (
+                  <div className="mt-4 max-w-xs">
+                    <CustomInputTextField
+                      id="delivery-radius"
+                      label="Delivery Radius (km)"
+                      type="number"
+                      value={pharmacyData.delivery_radius_km.toString()}
+                      onChange={(e) =>
+                        setPharmacyData((p) => ({
+                          ...p,
+                          delivery_radius_km: e.target.value,
+                        }))
+                      }
+                      placeholder="e.g. 10"
+                      inputProps={{
+                        min: 0,
+                        step: "any",
+                      }}
+                    />
+                  </div>
+                )}
               </div>
             </div>
 

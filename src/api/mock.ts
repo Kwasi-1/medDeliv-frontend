@@ -107,6 +107,37 @@ export function setupMockApi() {
     return [200, { success: true }];
   });
 
+  let mockPharmacySettings = {
+    pharmacy_license_number: 'PC/2026/009988',
+    accepts_rx_orders: true,
+    delivery_enabled: true,
+    delivery_radius_km: 15,
+    short_description: 'We deliver your medications to your doorstep.',
+    city: 'Accra',
+    address: '12 Ring Road East',
+    logo: 'https://res.cloudinary.com/demo/image/upload/v1580599524/logo.png',
+    cover_image: 'https://res.cloudinary.com/demo/image/upload/v1580599524/banner.png',
+    university_ids: [],
+    operating_hours: {
+      mon: { open: '08:00', close: '18:00', is_open: true },
+      tue: { open: '08:00', close: '18:00', is_open: true },
+      wed: { open: '08:00', close: '18:00', is_open: true },
+      thu: { open: '08:00', close: '18:00', is_open: true },
+      fri: { open: '08:00', close: '18:00', is_open: true },
+      sat: { open: '09:00', close: '14:00', is_open: true },
+      sun: { open: '10:00', close: '13:00', is_open: false },
+    }
+  };
+
+  mock.onGet('/tenant/settings/pharmacy').reply(200, {
+    success: { data: mockPharmacySettings }
+  });
+
+  mock.onPatch('/tenant/settings/pharmacy').reply((config) => {
+    mockPharmacySettings = { ...mockPharmacySettings, ...JSON.parse(config.data) };
+    return [200, { success: { data: mockPharmacySettings } }];
+  });
+
   // -----------------------------------------------------
   // REPORTS / DASHBOARD
   // -----------------------------------------------------
